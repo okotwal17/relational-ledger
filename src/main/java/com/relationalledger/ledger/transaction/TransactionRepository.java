@@ -21,4 +21,7 @@ import java.util.UUID;
 public interface TransactionRepository extends JpaRepository<Transaction, UUID> {
 
     Optional<Transaction> findByIdempotencyKey(String idempotencyKey);
+
+    /** Counts rows for a key — used by tests to assert exactly one was written. */
+    long countByIdempotencyKey(String idempotencyKey);
 }

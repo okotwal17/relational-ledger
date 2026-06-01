@@ -10,11 +10,11 @@ package com.relationalledger.ledger.transaction;
  */
 public record TransactionResult(Transaction transaction, boolean created) {
 
-    static TransactionResult created(Transaction transaction) {
+    public static TransactionResult created(Transaction transaction) {
         return new TransactionResult(transaction, true);
     }
 
-    static TransactionResult existing(Transaction transaction) {
+    public static TransactionResult existing(Transaction transaction) {
         return new TransactionResult(transaction, false);
     }
 }
