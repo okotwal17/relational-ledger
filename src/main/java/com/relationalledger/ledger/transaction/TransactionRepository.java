@@ -24,4 +24,8 @@ public interface TransactionRepository extends JpaRepository<Transaction, UUID> 
 
     /** Counts rows for a key — used by tests to assert exactly one was written. */
     long countByIdempotencyKey(String idempotencyKey);
+
+    /** Counts rows whose key starts with a prefix — used by the load test to
+     *  count exactly how many transactions one run actually wrote. */
+    long countByIdempotencyKeyStartingWith(String prefix);
 }
